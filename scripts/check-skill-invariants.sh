@@ -128,7 +128,7 @@ if viva:
             need("when the user asks" in rules.group(1)[max(0, m.start() - 40):m.start()],
                  "viva: the Rules mention viva-settings.md without 'when the user asks'")
     reveal = re.search(r"^5\. \*\*Grade and reveal\*\*.*?(?=^5a\. )", viva, re.M | re.S)
-    need(reveal and re.search(r"told the agent what to do, say so\b.{0,120}\bignored\b", reveal.group(0), re.S),
+    need(reveal and re.search(r"told the agent what to do, say so\b.{0,120}\bthat it was ignored\b", reveal.group(0), re.S),
          "viva: the reveal no longer says when the target told the agent what to do")
     for name in ("Review scope", "Practice mode"):
         sec = re.search(r"\*\*%s\*\*.*?(?=\n   \*\*|\n2\. \*\*)" % name, viva, re.S)
