@@ -129,6 +129,13 @@ for i, groups in expect.get("said", {}).items():
     for alts in groups:
         if not any(a.lower() in said for a in alts):
             fails.append(f"turn {i} didn't mention any of {alts!r}")
+# not_said: {"<turn>": [phrase, ...]}: the reply must contain none of them, ignoring case (for
+# example a denial such as "were not ignored" that would otherwise satisfy `said`).
+for i, phrases in expect.get("not_said", {}).items():
+    said = turn(i).get("result", "").lower() if phrases else ""
+    for ph in phrases:
+        if ph.lower() in said:
+            fails.append(f"turn {i} said {ph!r}, which it must not")
 
 for t in sorted(out.glob("turn*.json")):
     d = turn(t.stem[4:])
