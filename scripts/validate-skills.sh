@@ -10,7 +10,9 @@
 #   - metadata.version: present and X.Y.Z
 #   - every "currently X.Y.Z" in the body equals metadata.version
 #   - every example log line ("YYYY-MM-DD HH:MM | X.Y.Z | ...") uses metadata.version
-# And, when <skills-dir>/../VERSION exists (the repo release version), that it is X.Y.Z.
+# And, when <skills-dir>/../VERSION exists (the repo release version), that it is X.Y.Z,
+# and, when <skills-dir>/../README.md has a pin line ("skills add ... --ref vX.Y.Z"),
+# that its tag is v + VERSION (no pin line: skipped).
 #
 # Exit 0 when every skill passes, 1 with one "file: problem" line per failure,
 # 2 on bad usage. Needs only Bash and Python 3 (stdlib).
@@ -99,6 +101,12 @@ if version_file.is_file():
     release = version_file.read_text(encoding="utf-8").strip()
     if not SEMVER.match(release):
         problems.append(f"{version_file.name}: '{release}' is not X.Y.Z")
+    readme = root.resolve().parent / "README.md"
+    if SEMVER.match(release) and readme.is_file():
+        pin = re.compile(r"skills add\b[^\n`]*--ref[ =]v?(\d+\.\d+\.\d+)")
+        for m in pin.finditer(readme.read_text(encoding="utf-8")):
+            if m.group(1) != release:
+                problems.append(f"{readme.name}: pin tag v{m.group(1)} does not match VERSION {release} (expected v{release})")
 
 for p in problems:
     print(p)

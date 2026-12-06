@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-06
+
+### Changed
+
+- `scripts/validate-skills.sh` now fails when the README's pin example (`skills add ... --ref vX.Y.Z`) names a tag other than `v` + `VERSION`, and skips when the README has no pin line, with a test for each. The README pin already reads `--ref v0.7.2`, so its text is unchanged. No skill text or `metadata.version` changed. Why: the pin example could silently go stale at the next release ([#43](https://github.com/adamsuk/viva-skills/issues/43)).
+
 ## 2026-11-28
 
 ### Changed
