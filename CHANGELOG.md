@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-06
+
+### Changed
+
+- The README's MCP note now links the Skills extension (SEP-2640) to its spec in the Model Context Protocol repository. The Skills Over MCP link is unchanged. Why: the note named the SEP without saying where to read it ([#44](https://github.com/adamsuk/viva-skills/issues/44)).
+
 ## 2026-11-28
 
 ### Changed
