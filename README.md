@@ -52,7 +52,7 @@ After placing the folder, start a new agent session. Invoke with `/viva`, `/viva
 
 ### MCP
 
-These skills can be served over MCP using the Skills extension (SEP-2640) or a host such as [Skills Over MCP](https://skillsovermcp.com/). Point an MCP client at a server that exposes this repo's `skills/` directory. The platform site lists the same install commands and a stable schema URL.
+These skills can be served over MCP using the [Skills extension (SEP-2640)](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/seps/2640-skills-extension.mdx) or a host such as [Skills Over MCP](https://skillsovermcp.com/). Point an MCP client at a server that exposes this repo's `skills/` directory. The platform site lists the same install commands and a stable schema URL.
 
 ### Versioning
 
