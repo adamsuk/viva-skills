@@ -3,7 +3,9 @@
 # and checks what they write. Each scenario gets a fresh HOME and a fresh repo, so your own
 # ~/.agents/viva-log.md is never touched.
 #
-# Usage: scripts/run-evals.sh [scenario ...]     (default: every directory under evals/)
+# Usage: scripts/run-evals.sh [--runs N] [scenario ...]     (default: every directory under evals/)
+#        --runs N repeats each scenario N times (default 1, today's cost and output) under the same
+#        per-call and run-wide caps, and prints how many of the N runs passed.
 # Env:   EVAL_MODEL (default sonnet), EVAL_BUDGET_USD per call (default 1),
 #        EVAL_MAX_TOTAL_USD cap for the whole run (default 5; no call starts once it is spent),
 #        EVAL_PERMISSION_MODE (default acceptEdits), KEEP=1 keeps temp dirs.
@@ -25,6 +27,11 @@ mode="${EVAL_PERMISSION_MODE:-acceptEdits}"
 cap="${EVAL_MAX_TOTAL_USD:-5}"
 num='^[0-9]+([.][0-9]+)?$'
 [[ $budget =~ $num && $cap =~ $num ]] || { echo "EVAL_BUDGET_USD and EVAL_MAX_TOTAL_USD must be plain numbers" >&2; exit 2; }
+runs=1
+if [[ ${1:-} == --runs ]]; then
+  [[ ${2:-} =~ ^[0-9]+$ && $2 -ge 1 ]] || { echo "--runs needs a whole number, 1 or more" >&2; exit 2; }
+  runs=$2; shift 2
+fi
 cd "$root/evals" || exit 2
 scenarios=("$@")
 if [[ ${#scenarios[@]} -eq 0 ]]; then
@@ -32,8 +39,14 @@ if [[ ${#scenarios[@]} -eq 0 ]]; then
 fi
 [[ ${#scenarios[@]} -gt 0 ]] || { echo "no scenarios found in evals/" >&2; exit 2; }
 
-failed=0; total=0
+expanded=()
 for name in "${scenarios[@]}"; do
+  for ((i = 0; i < runs; i++)); do expanded+=("$name"); done
+done
+declare -A ran=() passed=()
+failed=0; total=0
+for name in "${expanded[@]}"; do
+  ran[$name]=$(( ${ran[$name]:-0} + 1 ))
   [[ -f $name/expect.json && -f $name/1.txt ]] || { echo "no scenario: $name" >&2; exit 2; }
   home=$(mktemp -d); work=$(mktemp -d)
   # The fixture uses the throwaway HOME too, so your git config (signing, hooks) doesn't apply.
@@ -79,11 +92,17 @@ for name in "${scenarios[@]}"; do
   # A failed turn fails the scenario even if what was written so far passes the checks.
   if python3 "$here/check-eval.py" "$root/skills/viva/SKILL.md" "$name/expect.json" "$home" "$out_dir" \
      && [[ $turn_failed -eq 0 ]]; then
-    printf 'ok: %s ($%.2f)\n' "$name" "$cost"
+    printf 'ok: %s ($%.2f)\n' "$name" "$cost"; passed[$name]=$(( ${passed[$name]:-0} + 1 ))
   else
     printf 'FAIL: %s ($%.2f; transcripts in %s, repo in %s)\n' "$name" "$cost" "$out_dir" "$work"; failed=1
     continue   # keep this scenario's temp dirs for inspection
   fi
   [[ ${KEEP:-} == 1 ]] || rm -rf "$home" "$work"
 done
+if [[ $runs -gt 1 ]]; then
+  for name in "${scenarios[@]}"; do
+    p=${passed[$name]:-0}
+    echo "$name: $p of ${ran[$name]:-0} runs passed ($(( ${ran[$name]:-0} - p )) failed)"
+  done
+fi
 exit $failed

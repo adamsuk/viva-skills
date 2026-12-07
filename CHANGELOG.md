@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-07
+
+### Added
+
+- `scripts/run-evals.sh --runs N` (default 1) repeats each named scenario N times under the same `EVAL_BUDGET_USD` and `EVAL_MAX_TOTAL_USD` caps and prints how many of the N runs passed. A non-numeric N exits 2. The default keeps today's cost, output and exit behaviour. A new offline test, `scripts/test-eval-runs.sh`, covers it. Why: one run of a scenario can't tell a flaky skill from a broken one ([#46](https://github.com/adamsuk/viva-skills/issues/46), piece 1 of 4 from #36).
+
 ## 2026-12-06
 
 ### Changed
