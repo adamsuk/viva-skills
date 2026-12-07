@@ -8,6 +8,8 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 
 - `scripts/run-evals.sh --runs N` (default 1) repeats each named scenario N times under the same `EVAL_BUDGET_USD` and `EVAL_MAX_TOTAL_USD` caps and prints how many of the N runs passed. A non-numeric N exits 2. The default keeps today's cost, output and exit behaviour. A new offline test, `scripts/test-eval-runs.sh`, covers it. Why: one run of a scenario can't tell a flaky skill from a broken one ([#46](https://github.com/adamsuk/viva-skills/issues/46), piece 1 of 4 from #36).
 
+- `scripts/eval-triggers.sh [--runs N]` (default 3) is a trigger-rate report: it runs each prompt in the new `evals/triggers.json` (8+ should-trigger and 8+ near-miss prompts for each of `viva` and `viva-assess`) N times and prints a rate such as `2/3`. A run counts as triggered when the agent's stream-json turn output has a `Skill` tool_use naming `viva` or `viva-assess`. It reports only: a rate under 0.5 still exits 0, invalid JSON or fewer than 8 prompts on a side exits 2, and the Evals workflow does not run it. A new offline test, `scripts/test-eval-triggers.sh`, covers it. Why: nothing showed whether the skills trigger on the right prompts ([#48](https://github.com/adamsuk/viva-skills/issues/48), piece 3 of 4 from #36).
+
 ## 2026-12-06
 
 ### Changed
