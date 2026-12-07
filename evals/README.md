@@ -20,6 +20,7 @@ the agent said.
   $0.20–0.30 per scenario with the default model (`EVAL_MODEL=sonnet`).
 - `EVAL_BUDGET_USD` caps each call (default 1). `EVAL_PERMISSION_MODE` defaults to `acceptEdits`;
   the agent may use Write/Edit and single `git`, `date` or `python3` commands. `python3` can still reach outside the temp dirs by absolute path; run evals only on skills you trust.
+- `--runs N` (first argument, default 1) repeats each named scenario N times under the same per-call and run-wide caps, and prints how many of the N runs passed (for example `no-log: 2 of 3 runs passed (1 failed)`). Cost scales with N. The default of 1 keeps today's cost, output and exit code; a non-numeric or zero N exits 2.
 - `KEEP=1` keeps every scenario's temp dirs; a failing scenario always keeps its own and prints where.
 - A turn that fails (non-zero exit or no session) fails its scenario, even if what was written so far passes the checks.
 - `EVAL_MAX_TOTAL_USD` caps the whole run (default 5): once it is spent no further call starts, and the run fails.
