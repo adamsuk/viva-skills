@@ -10,7 +10,7 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 
 ### Changed
 
-- `scripts/validate-skills.sh` now fails when the README's pin example (`skills add ... --ref vX.Y.Z`) names a tag other than `v` + `VERSION`, and skips when the README has no pin line, with a test for each. The README pin already reads `--ref v0.7.2`, so its text is unchanged. No skill text or `metadata.version` changed. Why: the pin example could silently go stale at the next release ([#43](https://github.com/adamsuk/viva-skills/issues/43)).
+- The README's pin example now uses the form the skills CLI documents, `npx skills add adamsuk/viva-skills@v0.7.2 --skill viva`, instead of `--ref v0.7.2`: skills CLI 1.10.1 documents pinning as `owner/repo@vX.Y.Z` and does not document `--ref`. `scripts/validate-skills.sh` now fails when a README pin (`@vX.Y.Z`, or the older `--ref vX.Y.Z`) names a tag other than `v` + `VERSION`, and skips when the README has no pin line, with a test for each. No skill text or `metadata.version` changed. Why: the pin example could silently go stale at the next release ([#43](https://github.com/adamsuk/viva-skills/issues/43)).
 
 ## 2026-12-06
 
