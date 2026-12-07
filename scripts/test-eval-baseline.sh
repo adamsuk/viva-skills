@@ -36,4 +36,20 @@ check "--baseline names a check that passed on both runs (log)" 'grep -qw "log" 
 check "--baseline omits a check that passed only with the skills (agent-run)" '[[ -n $both ]] && ! grep -qw "agent-run" <<<"$both"'
 check "--baseline prints pass or fail for each run" 'grep -q "agent-run | pass | FAIL" <<<"$out" && grep -q "log | pass | pass" <<<"$out"'
 
+# A failed skills copy on the second of two runs must not leave the first run's results behind:
+# a stand-in cp fails the second copy of the skills, so that run's baseline has nothing to compare.
+cat > "$ROOT/bin/cp" <<'SH'
+#!/usr/bin/env bash
+if [[ " $* " == */skills/.\ * ]]; then
+  n=$(( $(cat "$STUB_CP" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$STUB_CP"
+  [[ $n -eq 2 ]] && exit 1
+fi
+exec /bin/cp "$@"
+SH
+chmod +x "$ROOT/bin/cp"
+STUB_CP="$ROOT/cp-count" run bash "$here/run-evals.sh" --baseline --runs 2 no-log
+rm -f "$ROOT/bin/cp"
+check "--runs 2 --baseline with a failed second copy: one comparison, not one against stale results" \
+  '[[ $(grep -c "passed on both runs" <<<"$out") -eq 1 ]] && grep -q "no check results from one of the runs" <<<"$out"'
+
 exit $fails

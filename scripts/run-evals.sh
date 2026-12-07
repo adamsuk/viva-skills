@@ -52,10 +52,11 @@ done
 declare -A ran=() passed=()
 failed=0; total=0
 for name in "${expanded[@]}"; do
+# Clear the last iteration's results, so a failed skills copy can't be compared with them.
+rm -f "$checks_dir"/*.json
 for variant in "${variants[@]}"; do
   [[ $variant == skills ]] && label="" || label=" [baseline, no skills]"
   [[ $variant == skills ]] && ran[$name]=$(( ${ran[$name]:-0} + 1 ))
-  true=$(( ${ran[$name]:-0} + 1 ))
   [[ -f $name/expect.json && -f $name/1.txt ]] || { echo "no scenario: $name" >&2; exit 2; }
   home=$(mktemp -d); work=$(mktemp -d)
   # The fixture uses the throwaway HOME too, so your git config (signing, hooks) doesn't apply.
