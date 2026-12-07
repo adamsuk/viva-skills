@@ -2,11 +2,21 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
-## 2026-12-06
+## 2026-12-07
+
+### Added
+
+- `scripts/run-evals.sh --runs N` (default 1) repeats each named scenario N times under the same `EVAL_BUDGET_USD` and `EVAL_MAX_TOTAL_USD` caps and prints how many of the N runs passed. A non-numeric N exits 2. The default keeps today's cost, output and exit behaviour. A new offline test, `scripts/test-eval-runs.sh`, covers it. Why: one run of a scenario can't tell a flaky skill from a broken one ([#46](https://github.com/adamsuk/viva-skills/issues/46), piece 1 of 4 from #36).
 
 ### Changed
 
 - `scripts/validate-skills.sh` now fails when the README's pin example (`skills add ... --ref vX.Y.Z`) names a tag other than `v` + `VERSION`, and skips when the README has no pin line, with a test for each. The README pin already reads `--ref v0.7.2`, so its text is unchanged. No skill text or `metadata.version` changed. Why: the pin example could silently go stale at the next release ([#43](https://github.com/adamsuk/viva-skills/issues/43)).
+
+## 2026-12-06
+
+### Changed
+
+- The README's MCP note now links the Skills extension (SEP-2640) to its spec in the Model Context Protocol repository. The Skills Over MCP link is unchanged. Why: the note named the SEP without saying where to read it ([#44](https://github.com/adamsuk/viva-skills/issues/44)).
 
 ## 2026-11-28
 
