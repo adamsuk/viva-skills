@@ -6,6 +6,7 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 
 ### Added
 
+- `scripts/run-evals.sh --baseline` (off by default) runs each scenario a second time with no skill directory, prints pass or fail of every `scripts/check-eval.py` check on both runs, and names the checks that passed on both. Only the with-skills run sets the exit code; the default run is unchanged. `scripts/check-eval.py` takes an optional fifth argument, a file to write per-check results to, and prints the same as before without it. A new offline test, `scripts/test-eval-baseline.sh`, covers it. Why: a check that passes without the skill can't show the skill did anything ([#47](https://github.com/adamsuk/viva-skills/issues/47), piece 2 of 4 from #36).
 - `scripts/run-evals.sh --runs N` (default 1) repeats each named scenario N times under the same `EVAL_BUDGET_USD` and `EVAL_MAX_TOTAL_USD` caps and prints how many of the N runs passed. A non-numeric N exits 2. The default keeps today's cost, output and exit behaviour. A new offline test, `scripts/test-eval-runs.sh`, covers it. Why: one run of a scenario can't tell a flaky skill from a broken one ([#46](https://github.com/adamsuk/viva-skills/issues/46), piece 1 of 4 from #36).
 
 ### Changed
