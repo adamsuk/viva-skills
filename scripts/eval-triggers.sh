@@ -50,8 +50,10 @@ for skill in viva viva-assess; do
         (cd "$work" && HOME="$home" env -u CLAUDE_CONFIG_DIR "${claude_cmd[@]}" -p "$prompt" --output-format stream-json --verbose \
            --model "$model" --max-turns 5 --max-budget-usd "$budget" --permission-mode plan < /dev/null > "$out" 2> "$home/err")
         rc=$?
-        if [[ $rc -ne 0 ]] && ! [[ -s $out ]]; then
-          echo "  call failed (exit $rc) for: $prompt" >&2; failed=1
+        # stream-json writes a system init line before anything can fail, so output alone does not
+        # mean the call ran: a run counts only when the agent produced at least one assistant message.
+        if ! jq -e -s 'any(.[]; .type == "assistant")' "$out" >/dev/null 2>&1; then
+          echo "  call failed (exit $rc, no assistant message) for: $prompt" >&2; failed=1
         else
           ok=$((ok + 1))
           if jq -e -s 'any(.[]; .type == "assistant" and any(.message.content[]?; .type == "tool_use" and .name == "Skill"

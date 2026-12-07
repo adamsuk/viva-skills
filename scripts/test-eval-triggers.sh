@@ -10,6 +10,8 @@ cat > "$ROOT/bin/claude" <<'SH'
 # (so 2 of 3 runs trigger), or on none when STUB_NEVER is set.
 n=$(( $(cat "$STUB_COUNT" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$STUB_COUNT"
 echo '{"type":"system","subtype":"init"}'
+# STUB_ERROR: an auth or API error after the init line, with no assistant message.
+if [[ -n ${STUB_ERROR:-} ]]; then echo '{"type":"result","is_error":true}'; exit 1; fi
 if [[ -z ${STUB_NEVER:-} && $(( n % 3 )) -ne 0 ]]; then
   echo '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Skill","input":{"skill":"viva"}}]}}'
 else
@@ -44,6 +46,9 @@ check "--runs overrides the count (4 sides x 8 x 1 call)" '[[ $calls -eq 32 ]]'
 
 run env STUB_NEVER=1 bash "$here/eval-triggers.sh" --runs 1 --file "$ROOT/ok.json"
 check "a rate under 0.5 (0/1) still exits 0" 'grep -q "^0/1  a$" <<<"$out" && [[ $status -eq 0 ]]'
+
+run env STUB_ERROR=1 bash "$here/eval-triggers.sh" --runs 1 --file "$ROOT/ok.json"
+check "a call that errors after the init line counts as failed (0/0) and exits 1" 'grep -q "^0/0  a$" <<<"$out" && grep -q "call failed" <<<"$out" && [[ $status -eq 1 ]]'
 
 run bash "$here/eval-triggers.sh" --file "$ROOT/bad.json"
 check "invalid JSON exits 2 with no call" '[[ $status -eq 2 && $calls -eq 0 ]]'
