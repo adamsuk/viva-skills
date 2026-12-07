@@ -6,6 +6,8 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 
 ### Added
 
+- `EVAL_AGENT` selects the executable `scripts/run-evals.sh` runs (default `claude`). Unset, the arguments and behaviour are exactly today's Claude Code ones. `evals/README.md` shows how to point one scenario at another command and says Claude Code is the only agent the Evals workflow installs and has run; another agent is listed as run only after the maintainer supplies a run log. A new offline test, `scripts/test-eval-agent.sh`, checks that a stand-in on `PATH` is the process invoked when `EVAL_AGENT` is set and that `claude` is when it is unset. The Evals workflow's CLI install and secrets are unchanged. Why: the runner hard-coded `claude`, so trying another agent meant editing the script ([#49](https://github.com/adamsuk/viva-skills/issues/49), piece 4 of 4 from #36).
+
 - `scripts/run-evals.sh --runs N` (default 1) repeats each named scenario N times under the same `EVAL_BUDGET_USD` and `EVAL_MAX_TOTAL_USD` caps and prints how many of the N runs passed. A non-numeric N exits 2. The default keeps today's cost, output and exit behaviour. A new offline test, `scripts/test-eval-runs.sh`, covers it. Why: one run of a scenario can't tell a flaky skill from a broken one ([#46](https://github.com/adamsuk/viva-skills/issues/46), piece 1 of 4 from #36).
 
 ## 2026-12-06

@@ -6,7 +6,8 @@
 # Usage: scripts/run-evals.sh [--runs N] [scenario ...]     (default: every directory under evals/)
 #        --runs N repeats each scenario N times (default 1, today's cost and output) under the same
 #        per-call and run-wide caps, and prints how many of the N runs passed.
-# Env:   EVAL_MODEL (default sonnet), EVAL_BUDGET_USD per call (default 1),
+# Env:   EVAL_AGENT the agent executable (default claude; the arguments are always Claude Code's),
+#        EVAL_MODEL (default sonnet), EVAL_BUDGET_USD per call (default 1),
 #        EVAL_MAX_TOTAL_USD cap for the whole run (default 5; no call starts once it is spent),
 #        EVAL_PERMISSION_MODE (default acceptEdits), KEEP=1 keeps temp dirs.
 # Needs: the claude CLI, jq and ANTHROPIC_API_KEY (each scenario replaces HOME, so a stored sign-in
@@ -18,7 +19,8 @@
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root="$here/.."
-command -v claude >/dev/null || { echo "claude CLI not found" >&2; exit 2; }
+agent="${EVAL_AGENT:-claude}"
+command -v "$agent" >/dev/null || { echo "$agent not found (the agent command is EVAL_AGENT, default claude)" >&2; exit 2; }
 command -v jq >/dev/null || { echo "jq not found" >&2; exit 2; }
 [[ -n ${ANTHROPIC_API_KEY:-} ]] || { echo "set ANTHROPIC_API_KEY: each scenario uses a throwaway HOME, so a stored sign-in isn't seen" >&2; exit 2; }
 model="${EVAL_MODEL:-sonnet}"
@@ -73,7 +75,7 @@ for name in "${expanded[@]}"; do
           --allowedTools "$tools"
           --append-system-prompt "This is a scripted test run. Your home directory is $home. Create or change files only with the Write and Edit tools (use the absolute path $home/.agents/viva-log.md for the log, never ~), and keep Bash to single git, date or python3 commands.")
     [[ -n $sid ]] && args+=(--resume "$sid")
-    (cd "$work" && HOME="$home" PATH="${stubs:+$stubs:}$PATH" env -u CLAUDE_CONFIG_DIR claude "${args[@]}" < /dev/null \
+    (cd "$work" && HOME="$home" PATH="${stubs:+$stubs:}$PATH" env -u CLAUDE_CONFIG_DIR "$agent" "${args[@]}" < /dev/null \
        > "$out_dir/turn$turn.json" 2> "$out_dir/turn$turn.err")
     rc=$?
     # The log as it stood after this turn, so a check can see that earlier lines weren't touched.
@@ -84,7 +86,7 @@ for name in "${expanded[@]}"; do
     sid=$(jq -r '.session_id // empty' "$out_dir/turn$turn.json" 2>/dev/null)
     if [[ $rc -ne 0 || -z $sid ]]; then
       who="with no session"; [[ -n $sid ]] && who="(session $sid)"
-      echo "  turn $turn: claude exited $rc $who; see $out_dir/turn$turn.err. Stopping this scenario." >&2
+      echo "  turn $turn: $agent exited $rc $who; see $out_dir/turn$turn.err. Stopping this scenario." >&2
       turn_failed=1; break
     fi
     turn=$((turn + 1))
