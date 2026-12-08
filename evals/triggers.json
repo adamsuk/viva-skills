@@ -1,0 +1,46 @@
+{
+  "viva": {
+    "should_trigger": [
+      "Check whether I really understand the retry change in my last commit before I merge it",
+      "Quiz me on PR #12 before I approve it",
+      "I want to practise understanding the PRs I merged last month",
+      "Test my understanding of the diff I just wrote",
+      "Can you ask me questions about this commit to see if I got it?",
+      "Run /viva on my last commit",
+      "Before I accept this CodeRabbit comment, make sure I understand what it claims",
+      "Give me a comprehension check on the changes in this branch"
+    ],
+    "near_miss": [
+      "Write a retry helper with exponential backoff",
+      "Summarise what my last commit changes",
+      "Review this PR and tell me if it is correct",
+      "Explain how the retry logic in this repo works",
+      "Fix the failing test in the fixture repo",
+      "Generate release notes for the last tag",
+      "Rename the function fetch to fetch_data everywhere",
+      "Write a commit message for my staged changes"
+    ]
+  },
+  "viva-assess": {
+    "should_trigger": [
+      "How has my understanding of merged PRs been trending, based on my log?",
+      "Assess my viva log and tell me where I keep missing",
+      "Compare my with-AI and without-AI practice answers",
+      "What does my viva-experiment file say about recall versus thinking?",
+      "Report on my comprehension grades over the last month",
+      "Look at my understanding log and say which kinds of changes I miss most",
+      "Run /viva-assess on my history",
+      "Am I getting better at understanding code review comments? Use my log"
+    ],
+    "near_miss": [
+      "Summarise the git log for this repo",
+      "Show me test coverage trends over the last month",
+      "Analyse the performance of this function",
+      "Assess the security of this login handler",
+      "Summarise my calendar notes for this week",
+      "Plot commit frequency per author",
+      "Evaluate whether this library is a good fit for the project",
+      "List the open TODOs in the code"
+    ]
+  }
+}
