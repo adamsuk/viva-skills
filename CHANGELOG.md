@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-09
+
+### Changed
+
+- The README Versioning section now says every `v*` tag has an immutable GitHub Release and shows how to check it with `gh release verify v0.7.2`. Docs only ([#45](https://github.com/adamsuk/viva-skills/issues/45), piece 3 of #37).
+
 ## 2026-12-07
 
 ### Added
