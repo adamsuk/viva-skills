@@ -48,7 +48,7 @@ Clone or download the skill folder and place it in the agent's skills directory:
 
 Grok also reads Claude Code skills with no extra setup.
 
-After placing the folder, start a new agent session. Invoke with `/viva`, `/viva-assess`, or a matching phrase.
+After placing the folder, start a new agent session. Invoke with `/viva`, `/viva assess` (alias `/viva-assess`), or a matching phrase.
 
 ### MCP
 
@@ -78,7 +78,8 @@ After install:
 # or
 Check my understanding of the last commit
 
-/viva-assess
+/viva assess
+# alias: /viva-assess
 # or
 Review these viva answers / this log
 ```
