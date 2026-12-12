@@ -178,7 +178,7 @@ How to turn them on:
    - Otherwise always log (or print the line) after grading.
 
 7. **Before you post (optional, offered once per conversation)**
-   - Offer this only for the user's own change that is about to become a PR, or whose PR has no description yet: never for the `review`, `review-comment` or `practice` scopes. Offer it after the log line (or after the reveal, if the user said "no log"), in one line: "Before you post: want a concise high-level PR description (summary, key parts, decisions, look-here) in your own words, plus AI disclosure? Two minutes, or skip." If they skip, don't offer it again.
+   - Offer this only for the user's own change that is about to become a PR, or whose PR has no description yet: never for the `review`, `review-comment` or `practice` scopes. Offer it after the log line (or after the reveal, if the user said "no log"), in one line: "Before you post: want a short high-level PR description in your own words (summary, key parts, decisions, look-here) plus AI disclosure? Two minutes, or skip." If they skip, don't offer it again.
    - If the user asks for this directly ("help me write or prep a structured PR description in my own words", "prep the PR description", "/viva prep"), offer a quick check first, and if they decline, go straight to the prompts.
    - **Your description, your words.** Ask short prompts in one message for:
      - **Summary**: why this change is needed, and what it does (1-2 sentences).
