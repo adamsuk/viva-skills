@@ -53,7 +53,7 @@ broken "a style the platform doesn't document" viva/SKILL.md \
   's.replace("`scenario`, `decision` (the kind", "`scenario`, `decision`, `riddle` (the kind")' \
   "\`style\` value \`riddle\` isn't in the platform's 0.7.0 schema"
 broken "a bare PR-description trigger" viva/SKILL.md \
-  's.replace("help me write my PR description in my own words", "write my PR description")' \
+  's.replace("help me write or prep a structured PR description in my own words", "write my PR description")' \
   "would start a quiz"
 broken "a with-AI pass that logs its answers" viva/SKILL.md \
   's.replace("Write nothing to `~/.agents/viva-log.md` for this pass", "Log this pass to `~/.agents/viva-log.md` as usual")' \

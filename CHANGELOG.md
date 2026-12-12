@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-11
+
+### Changed
+
+- `viva` 0.7.3 expands the optional "before you post" step. It now asks for a concise high-level description in the author's own words: a short summary (why and what), key parts as bullets, the important decisions (and the one least sure of), and specific "look here" spots a reviewer should focus on. It still fixes only spelling and layout, fits any repository PR template, and adds the AI disclosure trailer. Trigger phrases now include "/viva prep". Why: line-by-line review does not scale with AI-generated diffs; a short author-owned map of intent, key parts and decisions gives reviewers a practical entry point and forces the author to align their understanding before posting.
+
 ## 2026-12-09
 
 ### Changed
