@@ -85,6 +85,12 @@ if viva:
             need(f"`{sc}`" in s7.group(0), f"viva: step 7 doesn't exclude the `{sc}` scope")
         need(re.search(r"(never|don't|do not)\W.{0,80}\b(post|push)", s7.group(0), re.I), "viva: step 7 lost its never-post rule")
         need("`unknown`" in s7.group(0), "viva: step 7 doesn't say what to do when ai-use is `unknown`")
+        # Prep is risk-tiered by the step 2 tiers, and still logs nothing of its own.
+        need(re.search(r"Risk-tiered prompts", s7.group(0)) and re.search(r"risk tier from step 2", s7.group(0)), "viva: step 7 lost its risk-tiered prompts that reuse the step 2 tiers")
+        need(re.search(r"`high`.{0,40}require at least one Look-here.{0,120}least sure.{0,200}second Look-here", s7.group(0), re.S), "viva: step 7 doesn't require a Look-here and a least-sure decision on `high`")
+        need(re.search(r"`low`.{0,120}skip Look-here entirely", s7.group(0), re.S), "viva: step 7 doesn't let `low` skip Look-here")
+        need(re.search(r"Do not draft the answers", s7.group(0)), "viva: step 7 lost 'Do not draft the answers'")
+        need(re.search(r"never log it here", s7.group(0)) and re.search(r"Nothing from this step is logged", s7.group(0)), "viva: step 7 no longer says it logs nothing")
     # 5. Triggers: asking for a PR description must not start a quiz unless it says "own words".
     desc = re.search(r"^description: (.*)$", viva, re.M)
     if desc:
