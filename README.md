@@ -57,9 +57,9 @@ These skills can be served over MCP using the [Skills extension (SEP-2640)](http
 ### Versioning
 
 - Each skill has its own `metadata.version` in its SKILL.md. The log line a skill writes carries that version, and the platform's [log-schemas.json](https://adamsuk.github.io/viva/log-schemas.json) says which skill versions each log format covers.
-- The repository release version is in `VERSION`. Each release is tagged `v<VERSION>` on `main` (for example `v0.7.2`).
-- To pin a release: `npx skills add adamsuk/viva-skills@v0.7.2 --skill viva`, or clone that tag.
-- Every `v*` tag has a GitHub Release, and releases are immutable: once published, a release's assets and its tag can't be changed or moved. To check one, run `gh release verify v0.7.2` (use the tag you pinned); it confirms the release is immutable and its attestation is valid.
+- The repository release version is in `VERSION`. Each release is tagged `v<VERSION>` on `main` (for example `v0.7.3`).
+- To pin a release: `npx skills add adamsuk/viva-skills@v0.7.3 --skill viva`, or clone that tag.
+- Every `v*` tag has a GitHub Release, and releases are immutable: once published, a release's assets and its tag can't be changed or moved. To check one, run `gh release verify v0.7.3` (use the tag you pinned); it confirms the release is immutable and its attestation is valid.
 - Update with `npx skills update viva` or by re-installing.
 
 ### Releasing
