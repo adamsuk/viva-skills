@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-12
+
+### Changed
+
+- `viva-assess` 0.4.6: `/viva assess` (and the phrase "viva assess") is now the primary trigger; `/viva-assess` stays as an alias. The skill name and folder are unchanged. README invocation examples updated.
+
 ## 2026-12-11
 
 ### Changed
