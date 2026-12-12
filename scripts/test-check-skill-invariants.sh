@@ -52,6 +52,18 @@ broken "a correction that drops the risk field" viva/SKILL.md \
 broken "a style the platform doesn't document" viva/SKILL.md \
   's.replace("`scenario`, `decision` (the kind", "`scenario`, `decision`, `riddle` (the kind")' \
   "\`style\` value \`riddle\` isn't in the platform's 0.7.0 schema"
+broken "prep with no risk-tiered prompts" viva/SKILL.md \
+  's.replace("Risk-tiered prompts", "Prompts")' \
+  "step 7 lost its risk-tiered prompts"
+broken "prep that no longer requires Look-here on high" viva/SKILL.md \
+  's.replace("require at least one Look-here entry", "ask for a Look-here entry")' \
+  "doesn't require a Look-here and a least-sure decision on"
+broken "prep that no longer lets low skip Look-here" viva/SKILL.md \
+  's.replace("skip Look-here entirely", "skip nothing")' \
+  "doesn't let \`low\` skip Look-here"
+broken "prep that drafts the answers" viva/SKILL.md \
+  's.replace("Do not draft the answers", "Draft the answers")' \
+  "lost 'Do not draft the answers'"
 broken "a bare PR-description trigger" viva/SKILL.md \
   's.replace("help me write or prep a structured PR description in my own words", "write my PR description")' \
   "would start a quiz"
