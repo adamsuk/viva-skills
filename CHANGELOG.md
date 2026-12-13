@@ -8,6 +8,10 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 
 - `viva` 0.7.4: "/viva prep" can now suggest 1-3 Look-here spots from the verified diff, each with a one-line reason (for example "deleted path with no replacement", "touches auth"). It runs only when you ask, or when `lookhere-suggest: on` is in `~/.agents/viva-settings.md`, and only after you have answered the four prompts. You accept, edit or drop each one, your own Look-here text is never replaced, and nothing from the step is logged.
 
+### Changed
+
+- `viva` 0.7.4 makes the optional "before you post" step risk-tiered, reusing the step 2 risk tiers. On a `high` change it requires at least one Look-here entry and the decision the author is least sure of before the description is assembled, and offers a second Look-here on the risk area. On a `low` change Look-here can be skipped entirely. `normal` is unchanged. Prep still never drafts the author's answers and logs nothing. Why: auth, money, migrations and concurrency changes need a reviewer's attention pointed at the risk more than a docs change does.
+
 ## 2026-12-11
 
 ### Changed
