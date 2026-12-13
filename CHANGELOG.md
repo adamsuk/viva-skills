@@ -6,7 +6,7 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 
 ### Added
 
-- `viva` 0.7.4: "/viva prep" can now suggest 1-3 Look-here spots from the verified diff, each with a one-line reason (for example "deleted path with no replacement", "touches auth"). It runs only when you ask, or when `lookhere-suggest: on` is in `~/.agents/viva-settings.md`, and only after you have answered the four prompts. You accept, edit or drop each one, your own Look-here text is never replaced, and nothing from the step is logged.
+- `viva` 0.7.5: "/viva prep" can now suggest 1-3 Look-here spots from the verified diff, each with a one-line reason (for example "deleted path with no replacement", "touches auth"). It runs only when you ask, or when `lookhere-suggest: on` is in `~/.agents/viva-settings.md`, and only after you have answered the four prompts. You accept, edit or drop each one, your own Look-here text is never replaced, and nothing from the step is logged.
 
 ### Changed
 
