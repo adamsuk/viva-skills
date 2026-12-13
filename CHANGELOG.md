@@ -11,6 +11,7 @@ All notable changes to the viva skills are recorded here. The format follows [Ke
 ### Changed
 
 - `viva` 0.7.4 makes the optional "before you post" step risk-tiered, reusing the step 2 risk tiers. On a `high` change it requires at least one Look-here entry and the decision the author is least sure of before the description is assembled, and offers a second Look-here on the risk area. On a `low` change Look-here can be skipped entirely. `normal` is unchanged. Prep still never drafts the author's answers and logs nothing. Why: auth, money, migrations and concurrency changes need a reviewer's attention pointed at the risk more than a docs change does.
+- `viva-assess` 0.4.6: `/viva assess` (and the phrase "viva assess") is now the primary trigger; `/viva-assess` stays as an alias. The skill name and folder are unchanged. README invocation examples updated.
 
 ## 2026-12-11
 
