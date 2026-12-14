@@ -2,6 +2,23 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-12
+
+### Added
+
+- `viva` 0.7.5: "/viva prep" can now suggest 1-3 Look-here spots from the verified diff, each with a one-line reason (for example "deleted path with no replacement", "touches auth"). It runs only when you ask, or when `lookhere-suggest: on` is in `~/.agents/viva-settings.md`, and only after you have answered the four prompts. You accept, edit or drop each one, your own Look-here text is never replaced, and nothing from the step is logged.
+
+### Changed
+
+- `viva` 0.7.4 makes the optional "before you post" step risk-tiered, reusing the step 2 risk tiers. On a `high` change it requires at least one Look-here entry and the decision the author is least sure of before the description is assembled, and offers a second Look-here on the risk area. On a `low` change Look-here can be skipped entirely. `normal` is unchanged. Prep still never drafts the author's answers and logs nothing. Why: auth, money, migrations and concurrency changes need a reviewer's attention pointed at the risk more than a docs change does.
+- `viva-assess` 0.4.6: `/viva assess` (and the phrase "viva assess") is now the primary trigger; `/viva-assess` stays as an alias. The skill name and folder are unchanged. README invocation examples updated.
+
+## 2026-12-11
+
+### Changed
+
+- `viva` 0.7.3 expands the optional "before you post" step. It now asks for a concise high-level description in the author's own words: a short summary (why and what), key parts as bullets, the important decisions (and the one least sure of), and specific "look here" spots a reviewer should focus on. It still fixes only spelling and layout, fits any repository PR template, and adds the AI disclosure trailer. Trigger phrases now include "/viva prep". Why: line-by-line review does not scale with AI-generated diffs; a short author-owned map of intent, key parts and decisions gives reviewers a practical entry point and forces the author to align their understanding before posting.
+
 ## 2026-12-09
 
 ### Changed
