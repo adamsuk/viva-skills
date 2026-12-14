@@ -7,6 +7,8 @@
       "Test my understanding of the diff I just wrote",
       "Can you ask me questions about this commit to see if I got it?",
       "Run /viva on my last commit",
+      "/viva",
+      "/viva prep",
       "Before I accept this CodeRabbit comment, make sure I understand what it claims",
       "Give me a comprehension check on the changes in this branch"
     ],
@@ -23,6 +25,8 @@
   },
   "viva-assess": {
     "should_trigger": [
+      "/viva assess",
+      "viva assess",
       "How has my understanding of merged PRs been trending, based on my log?",
       "Assess my viva log and tell me where I keep missing",
       "Compare my with-AI and without-AI practice answers",

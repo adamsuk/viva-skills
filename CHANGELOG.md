@@ -2,6 +2,12 @@
 
 All notable changes to the viva skills are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each section is the date the change merged (YYYY-MM-DD, Europe/London). Skill versions are in each `SKILL.md` (`metadata.version`).
 
+## 2026-12-14
+
+### Changed
+
+- `viva` 0.7.6: `/viva assess` (and "viva assess") now hands over to `viva-assess` instead of running a comprehension check, because Claude Code loads the `viva` skill for `/viva assess`. `viva` asks no question and logs nothing; if `viva-assess` is not installed it prints the install command and stops. `/viva-assess` still works directly. Trigger evals and README updated.
+
 ## 2026-12-12
 
 ### Added

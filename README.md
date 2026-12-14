@@ -84,6 +84,8 @@ Check my understanding of the last commit
 Review these viva answers / this log
 ```
 
+`/viva assess` works through `viva`'s handoff to `viva-assess` (no question asked, nothing logged); `/viva-assess` is the direct alias.
+
 The single-check skill asks one scenario question, takes your answer + confidence, then shows the key lines and grades the response. It then appends one line to `~/.agents/viva-log.md` on your device, so the history builds up across sessions and repositories. If the agent has no filesystem access, it prints the line instead, and you can keep it in the personal map in your browser. Say "no log" to skip logging.
 
 The assess skill summarises a set of answers or a log excerpt and suggests next steps. It reads the same local file first, or a paste.
